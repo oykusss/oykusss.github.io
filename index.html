@@ -1,34 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Random Food Whisperer</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Öykü Güzelırmak — New Media and Communication, interactive work and visual experiments.">
+  <title>Öykü Güzelırmak — A little more with time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Random Food Whisperer</h1>
-
-        <div class="category-selection">
-            <label for="category">Select Category:</label>
-            <select id="category">
-                <option value="All Categories">All Categories</option>
-                <option value="Main Course">Main Course</option>
-                <option value="Dessert">Dessert</option>
-                <option value="Breakfast">Breakfast</option>
-                <option value="International">International</option>
-            </select>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="#top" aria-label="Öykü home">ÖG<span>•</span></a>
+    <nav aria-label="Main navigation"><a href="#about">About</a><a href="#personality">Personality</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+    <span class="header-note">INDEPENDENT MIND / OPEN TABS</span>
+  </header>
+  <main id="main">
+    <section class="hero section-wrap" aria-labelledby="hero-title">
+      <div class="eyebrow"><span class="live-dot"></span> NEW MEDIA & COMMUNICATION · İZMİR</div>
+      <h1 id="hero-title">A little more<br><em>with time.</em></h1>
+      <div class="hero-bottom">
+        <p class="hero-copy">Choose what you want to discover first. Stay a little, and this page will reveal another layer as we go.</p>
+        <div class="hero-interaction" aria-label="Choose a way to explore">
+          <p class="micro-label">START WHERE YOU LIKE</p>
+          <div class="path-buttons">
+            <button class="path-btn is-active" data-path="personality" aria-pressed="true">01 / The person</button>
+            <button class="path-btn" data-path="process" aria-pressed="false">02 / The process</button>
+            <button class="path-btn" data-path="projects" aria-pressed="false">03 / The work</button>
+          </div>
+          <p class="path-response" id="path-response" aria-live="polite">Direct, honest, and always curious. Start here if you want to meet the person behind the work.</p>
         </div>
+      </div>
+      <div class="time-track" aria-live="polite"><span class="micro-label">YOUR VISIT</span><div class="time-line"><span id="time-fill"></span></div><span id="time-state">A first impression</span></div>
+      <span class="hero-index">01 — 06</span>
+    </section>
 
-        <button id="whisperButton">Whisper New Food</button>
+    <section class="about section-wrap" id="about">
+      <div class="section-head"><span class="micro-label">01 / ABOUT</span><span class="section-index">A person, not a template</span></div>
+      <div class="about-grid"><h2>Curious by nature.<br><em>Honest by default.</em></h2><div class="about-text"><p>I’m Öykü, a New Media and Communication student at Yaşar University. I’m drawn to the space where visual language, digital experiences and human behaviour meet.</p><p>I like making things that feel clear but not ordinary. I work through trying, noticing, changing direction and trying again. I’m straightforward, talkative and energetic; humour is usually never too far away.</p><p class="about-note">My starting point is simple: make it meaningful, make it understandable, and leave room for curiosity.</p></div></div>
+      <div class="interest-row"><span>INTERESTS</span><span>INTERACTION DESIGN</span><span>VISUAL STORYTELLING</span><span>DIGITAL CULTURE</span><span>CREATIVE EXPERIMENTS</span></div>
+    </section>
 
-        <div class="food-display">
-            <p id="foodSuggestion">Curious what to eat today?</p>
-            <p id="errorMessage" class="error-message"></p>
-        </div>
-    </div>
+    <section class="personality section-wrap" id="personality">
+      <div class="section-head"><span class="micro-label">02 / MY PERSONALITY</span><span class="section-index">Pick a side of the story</span></div>
+      <div class="personality-intro"><h2>Getting to know me<br><em>is a two-way thing.</em></h2><p>Choose a card. Your choice changes what appears here. The longer you stay, the more the page adds to the picture — nothing is hidden from the rest of the site.</p></div>
+      <div class="trait-layout"><div class="trait-list" role="group" aria-label="Choose a personality trait">
+        <button class="trait is-selected" data-trait="honesty" aria-pressed="true"><span>01</span><strong>Honesty</strong><span>↗</span></button>
+        <button class="trait" data-trait="energy" aria-pressed="false"><span>02</span><strong>Energy</strong><span>↗</span></button>
+        <button class="trait" data-trait="humour" aria-pressed="false"><span>03</span><strong>Humour</strong><span>↗</span></button>
+        <button class="trait" data-trait="curiosity" aria-pressed="false"><span>04</span><strong>Curiosity</strong><span>↗</span></button>
+      </div><article class="trait-panel" aria-live="polite"><span class="micro-label" id="trait-number">A NOTE ON ME / 01</span><h3 id="trait-title">Say it clearly.</h3><p id="trait-copy">I’m a straightforward person. I’d rather be honest and clear than pretend to be someone I’m not.</p><span class="trait-foot" id="trait-foot">A little less guessing, a little more real.</span></article></div>
+      <p class="time-reveal" id="time-reveal">Give it a moment. The page is still getting to know you.</p>
+    </section>
 
-    <script src="script.js"></script>
-</body>
-</html>
+    <section class="work section-wrap" id="work">
+      <div class="section-head"><span class="micro-label">03 / SELECTED WORK</span><span class="section-index">Experiments, interactions, ideas</span></div>
+      <div class="work-heading"><h2>Things I’ve<br><em>made so far.</em></h2><p>Each project starts with a question. The answer is usually something you can try.</p></div>
+      <div class="project-grid">
+        <article class="project-card"><a class="project-image image-running" href="./NMED3203/Assignment/" aria-label="Open Running Out project"><img src="assets/running-out.svg" alt="Abstract shapes inside dashed claimed-space circles"></a><div class="project-meta"><span>01 / INTERACTIVE SYSTEM</span><span>NMED 3203 · ASSIGNMENT 1</span></div><h3>Running Out</h3><p>An interactive experiment exploring agency and the limits of shared space.</p><a class="text-link" href="./NMED3203/Assignment/">Explore project ↗</a></article>
+        <article class="project-card"><a class="project-image image-mirror" href="./NMED3203/reciprocity/" aria-label="Open The Mirror project"><img src="assets/the-mirror.svg" alt="Luminous geometric mirror with a glowing diamond"></a><div class="project-meta"><span>02 / INTERACTIVE EXPERIMENT</span><span>NMED 3203</span></div><h3>The Mirror</h3><p>An interactive experience that responds to movement and remembers the visitor’s recent choices.</p><a class="text-link" href="./NMED3203/reciprocity/">Explore project ↗</a></article>
+      </div>
+      <p class="portfolio-note">A selection of projects made during the course. Each project opens on its own page.</p>
+    </section>
+
+    <section class="process section-wrap" id="process">
+      <div class="section-head"><span class="micro-label">04 / HOW I MAKE</span><span class="section-index">A process is never a straight line</span></div>
+      <div class="process-grid"><h2>Notice.<br>Choose.<br><em>Make. Reconsider.</em></h2><div><p>I’m interested in what happens between an idea and the way someone experiences it. I like to make a first version quickly, see what feels confusing or unexpectedly good, then adjust the rules rather than decorating around the problem.</p><p class="process-statement">The work gets better when the choices are visible — including the choices that change.</p></div></div>
+      <div class="process-gallery"><figure><img src="process/wireframe.svg" alt="Early wireframe showing the six sections and navigation flow"><figcaption>Fig. 1 — Information architecture and first wireframe. The first layout gives the visitor a choice immediately, while keeping all content in one scrollable page.</figcaption></figure><figure><img src="process/interaction-sketch.svg" alt="Interaction flow sketch showing visitor choice and timed reveal"><figcaption>Fig. 2 — Interaction sketch. Agency begins with a visitor-selected route; Temporality adds a new layer as the visit continues.</figcaption></figure></div>
+    </section>
+
+    <section class="contact section-wrap" id="contact"><div class="section-head"><span class="micro-label">05 / CONTACT</span><span class="section-index">Say hello</span></div><h2>Good conversations<br><em>start somewhere.</em></h2><p>I’m always happy to talk about ideas, creative work and interesting collaborations.</p><div class="contact-links"><a href="https://github.com/oykusss" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a href="https://www.instagram.com/oykuguzelirmak/" target="_blank" rel="noreferrer">Instagram <span>↗</span></a><a href="mailto:gzlrmkoyku@gmail.com" class="email-link">Email <span>↗</span></a></div></section>
+  </main>
+  <footer class="site-footer"><a class="wordmark" href="#top">ÖG<span>•</span></a><span>© 2026 Öykü Güzelırmak</span><div><a href="#top">Back to top ↑</a><a href="README.md">Credits & process</a></div><span class="footer-credit">Built with HTML, CSS, JavaScript & GSAP. Motion respects reduced-motion settings.</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script><script src="script.js"></script>
+</body></html>
