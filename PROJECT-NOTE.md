@@ -14,7 +14,7 @@ The premises work together: visitors choose the route, and time adds a layer to 
 I started from the Animation cluster in the Interaction Atlas and chose GSAP for sequenced DOM transitions. I considered Motion but preferred GSAP’s timeline model for a plain JavaScript page and a live edit. The site works if the CDN fails, and `prefers-reduced-motion` disables animation.
 
 ## What testing taught me
-The first build treated the timed reveal as the main event. Reviewing the brief showed that this could make the site feel like a waiting game, so I kept all essential content visible and made time an additional layer. A first-time visitor test is still required before submission; I will record the observed surprise and resulting change after that test.
+A code-based cognitive walkthrough of the first-visit flow showed that the three entry choices change the response text but do not navigate to another section. That distinction could be clearer to visitors. I kept the content visible without interaction and retained native buttons for keyboard access. This is an inspection, not a participant usability test; testing with a first-time visitor remains a limitation.
 
 ## References (not included in word count)
 - Hallnäs, L., & Redström, J. (2001). Slow Technology — Designing for Reflection. *Personal and Ubiquitous Computing, 5*, 201–212. https://doi.org/10.1007/PL00000019 (open author-hosted PDF: https://redstrom.se/johan/papers/slowtech.pdf)
