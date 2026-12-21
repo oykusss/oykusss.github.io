@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidal Commons — Asset-Based Composition</title>
+<style>
+@font-face{font-family:Fraunces;src:url("assets/fonts/fraunces-1.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Fraunces;src:url("assets/fonts/fraunces-2.ttf") format("truetype");font-weight:500;font-display:swap}
+:root{--ink:#20352f;--muted:#61766d;--paper:#f6f3e9;--panel:#fffdf7;--line:#d8dfd1;--sea:#8ccbc2;--sea2:#b9e0d7;--sand:#e8cb91;--green:#799c70;--coral:#d98d75;--gold:#d8ad61}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1220px;margin:auto;padding:26px 22px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:17px}
+.brand{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.pill{border:1px solid var(--line);border-radius:30px;padding:7px 12px;font-size:11px;color:var(--muted);background:#ffffff88}
+.hero{padding:35px 0 27px;display:grid;grid-template-columns:1fr .55fr;gap:24px;align-items:end}
+h1{font:clamp(48px,7vw,86px)/.9 Fraunces,Georgia,serif;letter-spacing:-.045em;margin:12px 0}
+h1 em{color:#638b76;font-weight:400}
+.lead{font-size:16px;color:var(--muted);max-width:650px}
+.hero-note{border-left:2px solid var(--coral);padding:7px 0 7px 15px;color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:17px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 8px 26px #2942350a}
+.kicker{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:#a06e4d;font-weight:800}
+h2{font:23px Fraunces,Georgia,serif;margin:5px 0 2px}
+.sub{color:var(--muted);font-size:12px;margin:0 0 14px}
+.character-list{display:grid;gap:8px}
+.character{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:10px;border:1px solid var(--line);border-radius:13px;background:#fffefa;padding:7px 9px;cursor:pointer;text-align:left;color:var(--ink);transition:.18s}
+.character:hover{border-color:#9bb9a0;transform:translateY(-1px)}
+.character.selected{border:2px solid #638b76;background:#f1f6ed;padding:6px 8px}
+.character img{width:58px;height:72px;object-fit:contain;background:white;border-radius:8px;mix-blend-mode:multiply}
+.character strong{display:block;font-size:13px}.character small{display:block;color:var(--muted);font-size:10px}
+.character .plus{font-size:18px;color:#638b76}
+.zone-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.zone-buttons button,.action{border:1px solid var(--line);background:#f6f7ef;color:var(--ink);border-radius:10px;padding:9px 7px;font:inherit;font-size:11px;cursor:pointer}
+.zone-buttons button.active{background:#e7f1e5;border-color:#83a58a;color:#385c45}
+.action{font-size:12px;padding:9px 12px}
+.action.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.action:disabled{opacity:.4;cursor:not-allowed}
+.stage-panel{padding:13px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 5px 12px}
+.stage-head h2{margin:0}
+.stage-wrap{position:relative;overflow:hidden;border-radius:15px;background:#a8d9d1;min-height:420px}
+svg.island{display:block;width:100%;height:auto;min-height:420px}
+.waterline{fill:none;stroke:#e5f6ed;stroke-width:2;opacity:.65}
+.land{fill:#e8cf9d;stroke:#bd9c69;stroke-width:4}
+.sand-zone{fill:#f1dfb7;stroke:#c9a978;stroke-width:2;stroke-dasharray:7 6}
+.village-zone{fill:#c6b98d;stroke:#a99870;stroke-width:2;stroke-dasharray:7 6}
+.forest-zone{fill:#a8c49b;stroke:#789c75;stroke-width:2;stroke-dasharray:7 6}
+.path{fill:none;stroke:#fff4d8;stroke-width:13;stroke-linecap:round;stroke-dasharray:2 2}
+.path-edge{fill:none;stroke:#c5a779;stroke-width:16;stroke-linecap:round}
+.map-label{font:12px system-ui;letter-spacing:.08em;fill:#466253;font-weight:700}
+.map-small{font:10px system-ui;fill:#657c6d}
+.item{font:30px system-ui}
+.character-on-island{position:absolute;width:76px;height:112px;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 4px 3px #4c624433);transform:translate(-50%,-65%);cursor:pointer;transition:.18s}
+.character-on-island:hover{transform:translate(-50%,-68%) scale(1.06)}
+.character-tag{position:absolute;transform:translate(-50%,0);background:#fffdf0eF;border:1px solid #d7d9c6;border-radius:20px;padding:3px 8px;font-size:10px;white-space:nowrap;color:#4b6254;pointer-events:none}
+.map-hint{position:absolute;left:12px;bottom:12px;background:#fffdf0eF;border:1px solid #d8dfd1;border-radius:10px;padding:8px 11px;font-size:11px;color:#536a5c}
+.below{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.stat{background:#f7f7ef;border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat strong{font:24px Fraunces,Georgia,serif;display:block}.stat span{font-size:11px;color:var(--muted)}
+.inspector{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f3f5ec;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px}
+.credit{margin-top:17px;border-top:1px solid var(--line);padding-top:13px;font-size:11px;color:var(--muted)}
+.toast{min-height:18px;color:#557c60;font-size:11px;margin-top:9px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:8px}.layout{grid-template-columns:1fr}.character-list{grid-template-columns:repeat(2,minmax(0,1fr))}.character{grid-template-columns:48px 1fr auto}.character img{width:45px;height:58px}.stage-wrap{min-height:300px}svg.island{min-height:300px}}
+@media(max-width:520px){main{padding:17px 12px 38px}.character-list{grid-template-columns:1fr 1fr}.character{grid-template-columns:42px 1fr}.character .plus{display:none}.character img{width:40px;height:54px}.stage-wrap{min-height:260px}.below{gap:7px}.stat{padding:9px}}
+</style></head>
+<body><main>
+<div class="top"><div class="brand">Interactive Media Applications Lab · NMED 3203</div><div class="pill">ASSET-BASED STUDY / 05</div></div>
+<section class="hero"><div><div class="kicker">Compose a place, not just a picture</div><h1>Tidal <em>Commons</em></h1><p class="lead">A small island shaped by the people who inhabit it. Choose a character, decide where they belong, and build a shared place from the lab’s official character, place and island assets.</p></div><div class="hero-note"><b>Design proposition</b><br>Meaning emerges from the relationship between an asset and its context. The same character can tell a different story when placed in a different zone.</div></section>
+<div class="layout">
+<aside class="panel">
+<div class="kicker">01 / Select an islander</div><h2>Meet the residents</h2><p class="sub">Select a character, then choose a zone to place them.</p>
+<div class="character-list" id="characterList">
+<button class="character selected" data-id="baker" data-name="Baker" data-role="First light of the morning"><img src="assets/characters/baker.png" alt="Baker character"><span><strong>Baker</strong><small>First light</small></span><span class="plus">＋</span></button>
+<button class="character" data-id="bee" data-name="Bee" data-role="Greenhouse keeper"><img src="assets/characters/bee.png" alt="Bee character"><span><strong>Bee</strong><small>Greenhouse</small></span><span class="plus">＋</span></button>
+<button class="character" data-id="crowned" data-name="Crowned" data-role="Self-appointed island queen"><img src="assets/characters/crowned.png" alt="Crowned character"><span><strong>Crowned</strong><small>Island royalty</small></span><span class="plus">＋</span></button>
+<button class="character" data-id="feathertall" data-name="Tall Feather" data-role="A proud plume of feathers"><img src="assets/characters/feathertall.png" alt="Tall Feather character"><span><strong>Tall Feather</strong><small>Lookout</small></span><span class="plus">＋</span></button>
+<button class="character" data-id="towner.a" data-name="Towner · Pink" data-role="A member of the square crowd"><img src="assets/characters/towner.a.png" alt="Towner Pink character"><span><strong>Towner · Pink</strong><small>Square resident</small></span><span class="plus">＋</span></button>
+<button class="character" data-id="band.bells" data-name="Bell Ringer" data-role="A travelling musician"><img src="assets/characters/band.bells.png" alt="Bell Ringer character"><span><strong>Bell Ringer</strong><small>Music maker</small></span><span class="plus">＋</span></button>
+<button class="character" data-id="band.strings" data-name="String Player" data-role="A travelling string player"><img src="assets/characters/band.strings.png" alt="String Player character"><span><strong>String Player</strong><small>Music maker</small></span><span class="plus">＋</span></button>
+</div>
+<div class="kicker" style="margin-top:18px">02 / Choose a place</div><div class="zone-buttons"><button class="active" data-zone="beach">Beach</button><button data-zone="village">Village</button><button data-zone="grove">Grove</button></div>
+<div class="toast" id="toast" aria-live="polite">Baker selected · Beach zone selected.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="action primary" id="placeBtn">＋ Place resident</button><button class="action" id="undoBtn">Undo</button><button class="action" id="clearBtn">Clear island</button></div>
+<div class="credit"><b>Official asset credit</b><br>Interactive Media Applications lab., Mert Seven, PhD.<br><br>Character PNGs and recipes, Beach place recipe, Pazarlık Adacığı island plan and Fraunces font are included in this project’s <code>assets/</code> folder.</div>
+</aside>
+<section class="panel stage-panel">
+<div class="stage-head"><div><div class="kicker">03 / Your composition</div><h2>Pazarlık Adacığı</h2></div><div class="pill" id="residentPill">0 residents</div></div>
+<div class="stage-wrap" id="stage">
+<svg class="island" viewBox="0 0 900 520" role="img" aria-label="Illustrated island plan with beach, fishing village and grove zones">
+<defs>
+<pattern id="waterdots" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 17 Q8 10 17 17 T34 17" fill="none" stroke="#e8f6ed" stroke-width="1.4" opacity=".48"/></pattern>
+<pattern id="sanddots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.4" fill="#c6a978" opacity=".45"/></pattern>
+</defs>
+<rect width="900" height="520" fill="url(#waterdots)"/>
+<path class="waterline" d="M0 120 Q180 70 350 120 T700 115 T930 130 M0 410 Q180 360 360 410 T720 400 T930 420"/>
+<path class="land" d="M220 85 Q360 28 540 82 Q700 105 748 220 Q820 340 685 435 Q520 505 330 455 Q150 420 135 285 Q105 150 220 85Z"/>
+<path class="sand-zone" d="M500 205 Q620 175 700 245 L675 370 Q590 405 490 350Z" fill="url(#sanddots)"/>
+<path class="village-zone" d="M220 225 Q300 150 420 190 L475 305 Q390 375 260 335 Q205 295 220 225Z"/>
+<path class="forest-zone" d="M300 95 Q450 65 540 145 L490 220 Q390 215 305 190Z"/>
+<path class="path-edge" d="M640 140 Q650 205 605 255 T445 300"/>
+<path class="path" d="M640 140 Q650 205 605 255 T445 300"/>
+<g fill="#6f9168"><circle cx="340" cy="140" r="28"/><circle cx="380" cy="120" r="34"/><circle cx="430" cy="140" r="27"/><circle cx="470" cy="165" r="30"/><circle cx="395" cy="175" r="26"/></g>
+<g fill="#496f54"><circle cx="340" cy="134" r="15"/><circle cx="380" cy="113" r="18"/><circle cx="430" cy="134" r="15"/><circle cx="470" cy="158" r="16"/><circle cx="395" cy="168" r="14"/></g>
+<g fill="#f4e7c9" stroke="#9b8059" stroke-width="3"><path d="M270 265 l38 -32 38 32 v45 h-76z"/><path d="M365 292 l32 -28 34 28 v40 h-66z"/></g>
+<g fill="#b97560"><path d="M260 267 l48 -43 48 43z"/><path d="M356 294 l41 -37 43 37z"/></g>
+<g fill="#5a7665"><rect x="298" y="284" width="14" height="26"/><rect x="387" y="304" width="12" height="28"/></g>
+<g fill="#f4e8ce" stroke="#a77f54" stroke-width="3"><path d="M580 260 h95 v55 h-95z"/><path d="M570 260 l57 -42 58 42z"/></g>
+<path d="M595 280 h65" stroke="#c17b58" stroke-width="6"/>
+<g fill="#fff3d6"><circle cx="626" cy="244" r="5"/><circle cx="645" cy="244" r="5"/></g>
+<g class="item"><text x="175" y="380">⛵</text><text x="690" y="390">🪨</text><text x="705" y="180">🛶</text></g>
+<text class="map-label" x="380" y="90" text-anchor="middle">ARKA KORU</text><text class="map-small" x="380" y="106" text-anchor="middle">Grove / forest zone</text>
+<text class="map-label" x="330" y="360" text-anchor="middle">BALIKÇI EVLERİ</text><text class="map-small" x="330" y="376" text-anchor="middle">Village zone</text>
+<text class="map-label" x="600" y="390" text-anchor="middle">TEZGÂH KUMSALI</text><text class="map-small" x="600" y="406" text-anchor="middle">Beach / market zone</text>
+<text class="map-small" x="640" y="120">Bridge</text>
+</svg>
+<div class="map-hint">Choose a resident + zone, then place them on the island.</div>
+</div>
+<div class="below"><div class="stat"><strong id="count">0</strong><span>Residents placed</span></div><div class="stat"><strong id="zonesCount">0 / 3</strong><span>Zones inhabited</span></div></div>
+<div class="inspector"><span id="inspector">No resident selected on the island yet.</span><button class="action" id="removeBtn" disabled>Remove selected</button></div>
+</section>
+</div>
+</main>
+<script>
+const residents=[...document.querySelectorAll(".character")];let selected="baker",zone="beach",placed=[],history=[],selectedPlaced=null;
+const zonePos={beach:[[67,55],[72,64],[60,70],[70,47],[56,60]],village:[[34,54],[40,62],[28,62],[43,52],[32,44]],grove:[[42,25],[48,32],[37,34],[52,28],[45,39]]};
+function say(t){document.getElementById("toast").textContent=t}
+function snapshot(){history.push(JSON.stringify(placed));if(history.length>30)history.shift()}
+function draw(){
+ document.querySelectorAll(".character-on-island,.character-tag").forEach(e=>e.remove());
+ placed.forEach((p,i)=>{
+  let img=document.createElement("img");img.className="character-on-island";img.src=`assets/characters/${p.id}.png`;img.alt=p.name;img.style.left=p.x+"%";img.style.top=p.y+"%";img.title=p.name+" · "+p.zone;img.onclick=()=>{selectedPlaced=i;document.getElementById("inspector").textContent=p.name+" · "+p.role+" · "+p.zone;document.getElementById("removeBtn").disabled=false;document.querySelectorAll(".character-on-island").forEach((el,j)=>el.style.outline=j===i?"2px solid #638b76":"none")};document.getElementById("stage").appendChild(img);
+  let tag=document.createElement("span");tag.className="character-tag";tag.textContent=p.name;tag.style.left=p.x+"%";tag.style.top=`calc(${p.y}% + 29px)`;document.getElementById("stage").appendChild(tag);
+ });
+ let zones=new Set(placed.map(p=>p.zone));document.getElementById("count").textContent=placed.length;document.getElementById("residentPill").textContent=placed.length+" resident"+(placed.length===1?"":"s");document.getElementById("zonesCount").textContent=zones.size+" / 3";
+ if(selectedPlaced===null||!placed[selectedPlaced]){document.getElementById("inspector").textContent=placed.length?"Tap a resident on the island to inspect them.":"No resident selected on the island yet.";document.getElementById("removeBtn").disabled=true}
+}
+residents.forEach(b=>b.onclick=()=>{selected=b.dataset.id;residents.forEach(x=>x.classList.toggle("selected",x===b));say(b.dataset.name+" selected. Choose a zone and place them.")});
+document.querySelectorAll("[data-zone]").forEach(b=>b.onclick=()=>{zone=b.dataset.zone;document.querySelectorAll("[data-zone]").forEach(x=>x.classList.toggle("active",x===b));say(zone[0].toUpperCase()+zone.slice(1)+" zone selected.")});
+function place(){if(placed.length>=15){say("The island is full. Remove a resident before adding another.");return}let b=residents.find(x=>x.dataset.id===selected),name=b.dataset.name,role=b.dataset.role,slots=zonePos[zone],same=placed.filter(p=>p.zone===zone).length,pos=slots[same%slots.length];snapshot();placed.push({id:selected,name,role,zone,x:pos[0],y:pos[1]});selectedPlaced=null;draw();say(name+" joined the "+zone+". Their place changes the island's story.");}
+document.getElementById("placeBtn").onclick=place;
+document.getElementById("undoBtn").onclick=()=>{if(!history.length){say("Nothing to undo yet.");return}placed=JSON.parse(history.pop());selectedPlaced=null;draw();say("Last placement undone.")};
+document.getElementById("clearBtn").onclick=()=>{if(!placed.length){say("The island is already empty.");return}snapshot();placed=[];selectedPlaced=null;draw();say("The island has been cleared. Start a new composition.")};
+document.getElementById("removeBtn").onclick=()=>{if(selectedPlaced===null)return;snapshot();let name=placed[selectedPlaced].name;placed.splice(selectedPlaced,1);selectedPlaced=null;draw();say(name+" has left the island.")};
+</script></body></html>

@@ -1,0 +1,56 @@
+{
+  "id": "char.towner.a",
+  "version": 1,
+  "kind": "character",
+  "name": "Towner · Pink",
+  "role": "07 · the crowd of the square",
+  "place": "07",
+  "parts": {
+    "body": {
+      "shape": "hourglass",
+      "paint": {
+        "color": "pink"
+      }
+    },
+    "neck": {
+      "height": 0.05
+    },
+    "head": {
+      "shape": "cat",
+      "paint": {
+        "color": "paper"
+      }
+    },
+    "ears": {
+      "shape": "cat",
+      "paint": {
+        "color": "pink"
+      }
+    },
+    "face": {
+      "eyes": "ring",
+      "mask": true,
+      "brows": false,
+      "mouth": false
+    },
+    "arms": {
+      "type": "pegs"
+    },
+    "extras": [
+      {
+        "type": "bow",
+        "paint": {
+          "color": "warm"
+        }
+      }
+    ]
+  },
+  "motion": {
+    "personality": "bouncy"
+  },
+  "tags": [
+    "mekân",
+    "ahali",
+    "hayvan"
+  ]
+}

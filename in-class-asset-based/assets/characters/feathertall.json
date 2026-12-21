@@ -1,0 +1,50 @@
+{
+  "id": "char.feathertall",
+  "version": 1,
+  "kind": "character",
+  "name": "Tall Feather",
+  "role": "islander · a plume of feathers on top",
+  "place": "ada",
+  "tags": [
+    "ahali",
+    "girard"
+  ],
+  "parts": {
+    "body": {
+      "shape": "bottle",
+      "paint": {
+        "pattern": "blocks",
+        "colors": [
+          "paper",
+          "ink",
+          "cool",
+          "hot"
+        ]
+      }
+    },
+    "neck": {
+      "height": 0.18,
+      "paint": {
+        "color": "warm"
+      }
+    },
+    "head": {
+      "shape": "ball",
+      "paint": {
+        "color": "paper"
+      }
+    },
+    "face": {
+      "eyes": "ring",
+      "cheeks": true
+    },
+    "extras": [
+      {
+        "type": "feather"
+      }
+    ]
+  },
+  "motion": {
+    "personality": "proud"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "char.bee",
+  "version": 1,
+  "kind": "character",
+  "name": "Bee",
+  "role": "islander · counts the greenhouse flowers",
+  "place": "ada",
+  "tags": [
+    "ahali",
+    "hayvan"
+  ],
+  "parts": {
+    "body": {
+      "shape": "barrel",
+      "paint": {
+        "pattern": "stripe",
+        "colors": [
+          "warm",
+          "ink"
+        ]
+      }
+    },
+    "head": {
+      "shape": "ball",
+      "paint": {
+        "color": "ink"
+      }
+    },
+    "face": {
+      "eyes": "ring",
+      "brows": false,
+      "mouth": false
+    },
+    "arms": {
+      "type": "wings",
+      "paint": {
+        "color": "paper"
+      }
+    },
+    "hat": {
+      "type": "antenna",
+      "paint": {
+        "color": "warm"
+      }
+    }
+  },
+  "motion": {
+    "personality": "floaty"
+  },
+  "scale": 0.8
+}

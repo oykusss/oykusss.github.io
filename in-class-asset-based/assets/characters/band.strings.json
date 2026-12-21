@@ -1,0 +1,53 @@
+{
+  "id": "char.band.strings",
+  "version": 1,
+  "kind": "character",
+  "name": "String Player",
+  "role": "01 · band · string family (A–L)",
+  "place": "01",
+  "parts": {
+    "body": {
+      "shape": "pear",
+      "paint": {
+        "pattern": "ribs",
+        "colors": [
+          "wood",
+          "ink"
+        ]
+      }
+    },
+    "neck": {
+      "height": 0.07
+    },
+    "head": {
+      "shape": "acorn",
+      "paint": {
+        "color": "paper"
+      }
+    },
+    "face": {
+      "eyes": "sleepy",
+      "mouth": "smile"
+    },
+    "arms": {
+      "type": "pegs",
+      "pose": "front"
+    },
+    "held": {
+      "type": "uke"
+    },
+    "hat": {
+      "type": "beret",
+      "paint": {
+        "color": "hot"
+      }
+    }
+  },
+  "motion": {
+    "personality": "sleepy"
+  },
+  "tags": [
+    "mekân",
+    "bando"
+  ]
+}

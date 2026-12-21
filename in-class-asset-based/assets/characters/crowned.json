@@ -1,0 +1,56 @@
+{
+  "id": "char.crowned",
+  "version": 1,
+  "kind": "character",
+  "name": "Crowned",
+  "role": "islander · thinks it is queen of the island",
+  "place": "ada",
+  "tags": [
+    "ahali",
+    "tuhaf"
+  ],
+  "parts": {
+    "body": {
+      "shape": "bell",
+      "paint": {
+        "pattern": "harl",
+        "colors": [
+          "pink",
+          "hot",
+          "paper",
+          "warm"
+        ],
+        "repeat": [
+          2,
+          2
+        ]
+      }
+    },
+    "neck": {
+      "height": 0.1,
+      "paint": {
+        "color": "paper"
+      }
+    },
+    "head": {
+      "shape": "ball",
+      "paint": {
+        "color": "paper"
+      }
+    },
+    "face": {
+      "eyes": "closed",
+      "cheeks": true,
+      "mouth": "smile"
+    },
+    "hat": {
+      "type": "crown",
+      "paint": {
+        "color": "warm"
+      }
+    }
+  },
+  "motion": {
+    "personality": "proud"
+  }
+}

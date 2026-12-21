@@ -1,0 +1,55 @@
+{
+  "id": "char.baker",
+  "version": 1,
+  "kind": "character",
+  "name": "Baker",
+  "role": "islander · first one up in the morning",
+  "place": "ada",
+  "tags": [
+    "ahali",
+    "meslek"
+  ],
+  "parts": {
+    "body": {
+      "shape": "barrel",
+      "paint": {
+        "pattern": "apron",
+        "colors": [
+          "paper",
+          "wood",
+          "hot"
+        ]
+      }
+    },
+    "neck": {
+      "height": 0.05
+    },
+    "head": {
+      "shape": "ball",
+      "paint": {
+        "color": "paper"
+      }
+    },
+    "face": {
+      "eyes": "closed",
+      "cheeks": true,
+      "mustache": true,
+      "mouth": false
+    },
+    "arms": {
+      "type": "pegs"
+    },
+    "held": {
+      "type": "bread"
+    },
+    "hat": {
+      "type": "chef",
+      "paint": {
+        "color": "paper"
+      }
+    }
+  },
+  "motion": {
+    "personality": "calm"
+  }
+}

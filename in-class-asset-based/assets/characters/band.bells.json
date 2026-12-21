@@ -1,0 +1,58 @@
+{
+  "id": "char.band.bells",
+  "version": 1,
+  "kind": "character",
+  "name": "Bell Ringer",
+  "role": "01 · band · bell family (keys 1–0)",
+  "place": "01",
+  "parts": {
+    "body": {
+      "shape": "bell",
+      "paint": {
+        "pattern": "harl",
+        "colors": [
+          "paper",
+          "ink",
+          "hot",
+          "mid"
+        ],
+        "repeat": [
+          2,
+          2
+        ]
+      }
+    },
+    "neck": {
+      "height": 0.06
+    },
+    "head": {
+      "shape": "ball",
+      "paint": {
+        "color": "paper"
+      }
+    },
+    "face": {
+      "eyes": "ring",
+      "cheeks": true
+    },
+    "arms": {
+      "type": "pegs"
+    },
+    "held": {
+      "type": "bell"
+    },
+    "hat": {
+      "type": "cone",
+      "paint": {
+        "color": "ink"
+      }
+    }
+  },
+  "motion": {
+    "personality": "bouncy"
+  },
+  "tags": [
+    "mekân",
+    "bando"
+  ]
+}
