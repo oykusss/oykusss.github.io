@@ -1,1 +1,365 @@
 
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3efe7">
+  <meta name="description" content="Between the Lines is an interactive experience about feeling, intention and the words we choose to reveal or withhold.">
+  <title>Between the Lines — The Anatomy of an Unsent Message</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="Between the Lines home">BTL<span> / 001</span></a>
+      <span class="edition">INTERACTIVE EDITION · 2027</span>
+      <span class="status"><i></i><span id="status-text">WAITING FOR YOU</span></span>
+    </header>
+
+    <section class="intro" id="top">
+      <p class="eyebrow">AN EXPERIMENT IN HUMAN COMMUNICATION</p>
+      <h1>BETWEEN<br><em>THE LINES.</em></h1>
+      <p class="dek">Every message has two versions: the one we send, and the one we keep.</p>
+      <p class="intro-note">A message is not only what you feel. It is also what you want to happen — and what you decide to reveal.</p>
+    </section>
+
+    <section class="work" aria-labelledby="work-heading">
+      <div class="work-head"><span>01 / THE UNSENT MESSAGE</span><span id="step-label">NOT YET WRITTEN</span></div>
+      <div class="canvas" id="canvas" aria-live="polite">
+        <div class="empty-mark" aria-hidden="true">“ ”</div>
+        <p class="canvas-kicker">A MESSAGE WITHOUT A SENDER</p>
+        <h2 id="work-heading">There is something<br><em>I never told you.</em></h2>
+        <p class="canvas-note">This space is intentionally unfinished. Your choices will give it a feeling, a purpose and a voice.</p>
+        <button class="start-button" id="start-button">Begin the message <span aria-hidden="true">↗</span></button>
+      </div>
+
+      <section class="controls" id="controls" hidden aria-label="Compose your message">
+        <div class="progress" aria-label="Composition progress">
+          <span class="progress-step active" id="progress-1">01 <i>FEELING</i></span>
+          <span class="progress-line" id="line-1"></span>
+          <span class="progress-step" id="progress-2">02 <i>INTENTION</i></span>
+          <span class="progress-line" id="line-2"></span>
+          <span class="progress-step" id="progress-3">03 <i>EXPRESSION</i></span>
+        </div>
+
+        <div class="step-block" id="feeling-step">
+          <p class="eyebrow">STEP 01 — THE FEELING</p>
+          <h3>What is underneath the message?</h3>
+          <p class="step-hint">Choose the feeling that gives the message its emotional subject.</p>
+          <div class="choice-grid" role="group" aria-label="Choose a feeling">
+            <button class="choice" data-feeling="longing" aria-pressed="false">Longing <span>01</span></button>
+            <button class="choice" data-feeling="regret" aria-pressed="false">Regret <span>02</span></button>
+            <button class="choice" data-feeling="hurt" aria-pressed="false">Hurt <span>03</span></button>
+            <button class="choice" data-feeling="gratitude" aria-pressed="false">Gratitude <span>04</span></button>
+          </div>
+        </div>
+
+        <div class="step-block" id="intention-step" hidden>
+          <p class="eyebrow">STEP 02 — THE INTENTION</p>
+          <h3>What do you want this message to do?</h3>
+          <p class="step-hint">A feeling can have more than one purpose. Choose what you hope the message will make possible.</p>
+          <div class="choice-grid" role="group" aria-label="Choose a communicative intention">
+            <button class="choice" data-intention="recognition" aria-pressed="false">Be understood <span>01</span></button>
+            <button class="choice" data-intention="repair" aria-pressed="false">Repair something <span>02</span></button>
+            <button class="choice" data-intention="boundary" aria-pressed="false">Set a boundary <span>03</span></button>
+            <button class="choice" data-intention="release" aria-pressed="false">Find a sense of release <span>04</span></button>
+          </div>
+        </div>
+
+        <div class="step-block" id="expression-step" hidden>
+          <p class="eyebrow">STEP 03 — THE EXPRESSION</p>
+          <h3>How much of it will you reveal?</h3>
+          <p class="step-hint">Choose the degree of disclosure. Withholding is also a choice — not a guarantee that someone else will understand.</p>
+          <div class="choice-grid" role="group" aria-label="Choose an expression strategy">
+            <button class="choice" data-expression="direct" aria-pressed="false">Say it plainly <span>01</span></button>
+            <button class="choice" data-expression="guarded" aria-pressed="false">Leave it between the words <span>02</span></button>
+            <button class="choice" data-expression="withheld" aria-pressed="false">Keep it to myself <span>03</span></button>
+          </div>
+        </div>
+
+        <section class="result-step" id="result-step" hidden aria-labelledby="result-title">
+          <div class="result-top"><p class="eyebrow">YOUR MESSAGE / COMPOSED THROUGH CHOICE</p><span class="result-index" id="result-index">01 · 01 · 01</span></div>
+          <article class="result-card" id="result-card" data-style="direct">
+            <div class="result-decoration" aria-hidden="true">“</div>
+            <p class="result-label" id="result-label">THE OPEN MESSAGE</p>
+            <h3 id="result-title"></h3>
+            <p class="result-body" id="result-body"></p>
+            <p class="result-foot" id="result-foot"></p>
+          </article>
+          <section class="reading" aria-labelledby="reading-title">
+            <div>
+              <p class="eyebrow">READING THE RESULT</p>
+              <h4 id="reading-title">What your choices made</h4>
+            </div>
+            <p id="meaning-note"></p>
+          </section>
+          <section class="decision-trace" aria-label="Your decision trace">
+            <p class="eyebrow">THE ANATOMY OF THIS MESSAGE</p>
+            <div class="trace-grid">
+              <div><span>01 / FEELING</span><strong id="trace-feeling"></strong></div>
+              <div><span>02 / INTENTION</span><strong id="trace-intention"></strong></div>
+              <div><span>03 / EXPRESSION</span><strong id="trace-expression"></strong></div>
+            </div>
+          </section>
+          <div class="result-actions">
+            <button class="start-button" id="rewrite-button">Compose another <span aria-hidden="true">↗</span></button>
+            <button class="text-button" id="reset-button">Return to the unfinished message</button>
+          </div>
+          <p class="disclaimer">This is an authored reflection, not a prediction of how another person will respond. No message is sent and no personal data is stored.</p>
+        </section>
+      </section>
+    </section>
+
+    <section class="about">
+      <p class="eyebrow">THE DESIGN PREMISE</p>
+      <div class="about-grid">
+        <div><h3>Agency</h3><p>Your three decisions determine the emotional subject, communicative purpose and degree of disclosure.</p></div>
+        <div><h3>Reciprocity</h3><p>The system returns a composed message, an interpretation and a visible trace of the decisions that shaped it.</p></div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>AN EXPERIMENT IN AGENCY & RECIPROCITY</span><span>NO DATA COLLECTED · 48 POSSIBLE PATHS</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
+# BETWEEN THE LINES — Presentation Guide (8–10 minutes)
+
+## 1. Introduce the work (1 minute)
+“My project is called Between the Lines. It explores three different dimensions of communication: what a person feels, what they want a message to achieve, and what they choose to reveal. It is an interactive experience, not a messaging service. Nothing is sent to another person.”
+
+## 2. Demonstrate zero participation (30 seconds)
+Open the page and do not touch anything. Point to the unfinished sentence. “Without participation, the work stays unfinished. There is no composed message yet.”
+
+## 3. Silent classmate test (2 minutes)
+Invite a classmate to use the page without explaining the controls. Stay silent. Let them make all three decisions. Do not help unless there is a safety or technical issue. Record what they do and where they hesitate after the test.
+
+## 4. Demonstrate a contrasting path (1 minute)
+Compose a second result with different choices. “There are 4 × 4 × 3 = 48 authored paths. The result changes in language, interpretation and visual treatment.”
+
+## 5. Explain the system (2 minutes)
+“The first choice sets the feeling. The second sets the communicative intention. The third sets the degree of disclosure. The system combines them and returns a message, a reading of the expression strategy, and a decision trace. It is a deterministic authored system, not an AI chatbot.”
+
+## 6. Explain theory and decisions (2 minutes)
+“Agency is visible because participants determine the message's subject, purpose and expression. Reciprocity is visible because the system responds with a specific output and shows how it was shaped. I separated the three dimensions, made the decision trace visible, and changed the visual treatment according to expression. I rejected unrestricted free text because this static project cannot interpret arbitrary language reliably.”
+
+## 7. Discuss actual testing and limitations (1 minute)
+Present only real observations from at least two tests. Explain one change made because of those observations. Acknowledge that the options simplify complex communication and the system cannot predict another person's reaction.
+
+## Likely questions
+- **Why three inputs?** Feeling, purpose and disclosure are different dimensions; separating them makes each action consequential.
+- **What changes?** Message text, interpretation, visual treatment and decision trace.
+- **What is the limitation?** The choices are authored and cannot represent every context or recipient response.
+- **Why no chatbot?** The bounded model is transparent, predictable and testable.
+- **What happens if I do nothing?** The unfinished message remains unfinished.
+
+# Design Rationale — BETWEEN THE LINES
+*The Anatomy of an Unsent Message*
+
+**Concept and participation.** Between the Lines is an interactive experience about the distance between a feeling, the purpose of communicating it, and the degree to which it is revealed. The participant chooses a feeling (longing, regret, hurt, or gratitude), an intention (recognition, repair, boundary, or release), and an expression strategy (direct, guarded, or withheld). These decisions compose a message and interpretation. Four feelings × four intentions × three strategies create 48 authored paths. Before participation, the work remains unfinished.
+
+**Premises and readings.** The work combines Agency and Reciprocity. Agency is expressed through three distinct inputs that determine the emotional subject, communicative purpose, and degree of disclosure. Wardrip-Fruin et al. (2009) discuss agency in relation to the relationship between participant intention and system action. This informed a bounded model in which each action has a visible consequence, although predefined options cannot represent every personal or cultural nuance. Reciprocity appears when the system responds with a composed message, an interpretation, and a decision trace. Dubberly, Pangaro, and Haque (2009) describe interaction through reciprocal action and response; this informed the feedback after the final choice. The response is authored, not empathetic understanding, and cannot predict a recipient's reaction.
+
+**Design decisions.** First, the three inputs separate feeling, purpose, and disclosure. Second, an explanation and decision trace make the system's rules inspectable. Third, expression changes the visual treatment: direct messages are emphatic, guarded messages displaced, and withheld messages quieter. The interface does not claim silence will be understood. I rejected a free-text chatbot because a static work cannot reliably interpret arbitrary language; the authored model is more testable.
+
+**Testing and revision.** After two unfamiliar people test the work without explanation, record their first actions, hesitations, interpretation, and understanding of the three decisions. Compare two paths and document one revision. Do not report findings before testing.
+
+**AI use.** ChatGPT assisted with concept development, code drafting, interface copy, and documentation. The author must review the implementation, conduct the tests, and be able to explain the interaction rules.
+
+## References
+Wardrip-Fruin, N., Mateas, M., Dow, S., & Sali, S. (2009). “Agency Reconsidered.” *Proceedings of DiGRA 2009*. https://doi.org/10.26503/dl.v2009i1.369
+
+Dubberly, H., Pangaro, P., & Haque, U. (2009). “What is interaction? Are there different types?” *Interactions*, XVI(1). https://www.dubberly.com/articles/what-is-interaction.html
+
+# BETWEEN THE LINES
+## The Anatomy of an Unsent Message
+
+**Course:** NMED 3203 — Interactive Media Applications Lab  
+**Form:** Interactive Experience  
+**Author:** Öykü Güzelırmak  
+**Student number:** 24040004014  
+**Published at:** https://oykusss.github.io/final/
+
+### What is it?
+An interactive experience exploring three dimensions of communication: what someone feels, what they want communication to achieve, and how much they choose to reveal. Participants compose a message through three decisions. The system returns an authored message, an interpretation, and a trace of the choices.
+
+### Interaction model
+4 feelings × 4 intentions × 3 expression strategies = **48 possible paths**.
+- Feeling: longing, regret, hurt, gratitude.
+- Intention: recognition, repair, boundary, release.
+- Expression: direct, guarded, withheld.
+
+Every completed path produces a different combination. The output is deterministic and authored in `script.js`; it is not an AI chatbot. The visual treatment also responds to expression: direct is emphatic, guarded is displaced, withheld is quieter and dashed.
+
+### Premises
+- **Agency:** the participant's choices determine the message's subject, purpose and degree of disclosure.
+- **Reciprocity:** the system returns a composed response and a visible decision trace.
+
+### Zero participation and contrasting paths
+- **Zero participation:** the first screen remains an unfinished message. No composition is produced.
+- **Path A:** longing + recognition + direct.
+- **Path B:** hurt + boundary + withheld.
+The paths produce different text, interpretation and visual treatment. Demonstrate these live; do not claim a user test has happened until it has.
+
+### Accessibility and technical notes
+Static HTML, CSS and JavaScript. No account, database, analytics, server-side processing, or personal-data collection. Choices are native buttons, keyboard accessible, and labelled for assistive technology. The layout adapts to mobile screens and respects reduced-motion preferences. Google Fonts are optional; system fallbacks remain.
+
+### Three design decisions
+1. Separate feeling, intention and expression because they represent different communication dimensions.
+2. Show a decision trace so the participant can understand how their inputs shaped the result.
+3. Make expression change both language and visual treatment; treat withholding as a choice without claiming that silence is understood.
+
+### AI suggestion changed/rejected
+An unrestricted free-text chatbot was considered and rejected. A static page cannot reliably interpret arbitrary language or offer genuine relationship advice. A bounded 48-path authored model is transparent and testable.
+
+### AI use
+ChatGPT assisted with concept development, interface copy, code drafting and documentation. The author is responsible for testing, reviewing, and explaining the submitted work.
+
+### References
+Wardrip-Fruin, N., Mateas, M., Dow, S., & Sali, S. (2009). “Agency Reconsidered.” *Proceedings of DiGRA 2009*. https://doi.org/10.26503/dl.v2009i1.369
+
+Dubberly, H., Pangaro, P., & Haque, U. (2009). “What is interaction? Are there different types?” *Interactions*, XVI(1). https://www.dubberly.com/articles/what-is-interaction.html
+
+/* BETWEEN THE LINES — transparent, local interaction model.
+   4 feelings × 4 intentions × 3 expression strategies = 48 authored paths.
+   No network requests, AI generation, accounts or personal-data storage. */
+const copy = {
+  feeling: {
+    longing: {label:"LONGING", direct:"I miss you, and I want to acknowledge that feeling without asking you to fix it.", guarded:"A familiar song brought a familiar version of us back to mind.", withheld:"Some feelings can be recognised without being delivered."},
+    regret: {label:"REGRET", direct:"I can see where I was wrong, and I want to take responsibility for it.", guarded:"I have been thinking about what I would do differently now.", withheld:"The apology is present, even if I have not found a way to say it."},
+    hurt: {label:"HURT", direct:"What happened affected me, and I do not want to pretend that it did not.", guarded:"I have become more careful about what I share and where I place my trust.", withheld:"I can name what hurt me without turning it into another conversation."},
+    gratitude: {label:"GRATITUDE", direct:"Your kindness mattered to me, and I want you to know that I remember it.", guarded:"I still notice traces of what you taught me in ordinary moments.", withheld:"I can carry this gratitude forward, even without sending a thank-you."}
+  },
+  intention: {
+    recognition: {label:"BE UNDERSTOOD", direct:"I am not asking you to agree; I am asking you to hear what this meant to me.", guarded:"I hope you can read a little more in this than the words themselves say.", withheld:"For now, understanding begins with being honest with myself."},
+    repair: {label:"REPAIR", direct:"If you are willing, I would like to make room for an honest conversation.", guarded:"I am leaving a small opening for a conversation, without assuming you are ready.", withheld:"I can wish for repair while accepting that I cannot make it happen alone."},
+    boundary: {label:"SET A BOUNDARY", direct:"I need to be clear about what I can accept and what I need to change.", guarded:"I am stepping back from what no longer feels right for me.", withheld:"I do not owe every boundary an explanation to the person it concerns."},
+    release: {label:"FIND RELEASE", direct:"I want to say this once, so I can stop carrying it in silence.", guarded:"I am beginning to let the thought loosen its hold on me.", withheld:"I can put the message down without sending it."}
+  },
+  expression: {
+    direct: {label:"THE OPEN MESSAGE", foot:"DIRECT / EXPLICIT", note:"Direct expression makes the message legible. The participant chooses disclosure and gives the other person clearer information, without controlling their response."},
+    guarded: {label:"THE DISTANT MESSAGE", foot:"GUARDED / IMPLIED", note:"Guarded expression communicates indirectly. Meaning is suggested rather than fully stated, so the recipient has more interpretive work and may not understand the intention."},
+    withheld: {label:"THE UNDELIVERED MESSAGE", foot:"WITHHELD / PRIVATE", note:"Withholding keeps the message with its author. It is still a consequential choice in this experience, but private clarity does not guarantee that another person will understand."}
+  }
+};
+const $ = id => document.getElementById(id);
+const state = {feeling:null,intention:null,expression:null};
+const labels = {
+  feeling:{longing:"Longing",regret:"Regret",hurt:"Hurt",gratitude:"Gratitude"},
+  intention:{recognition:"Be understood",repair:"Repair something",boundary:"Set a boundary",release:"Find release"},
+  expression:{direct:"Say it plainly",guarded:"Leave it between the words",withheld:"Keep it to myself"}
+};
+const order = {feeling:["longing","regret","hurt","gratitude"],intention:["recognition","repair","boundary","release"],expression:["direct","guarded","withheld"]};
+const startButton=$("start-button"), controls=$("controls");
+function scrollToElement(el){el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});}
+function updateProgress(step){
+  ["progress-1","progress-2","progress-3"].forEach((id,i)=>{$(id).classList.toggle("active",i+1===step);$(id).classList.toggle("done",i+1<step);});
+  ["line-1","line-2"].forEach((id,i)=>$(id).style.background=i+1<step?"var(--accent)":"var(--line)");
+  $("step-label").textContent=step===1?"01 / CHOOSE A FEELING":step===2?"02 / CHOOSE AN INTENTION":"03 / CHOOSE YOUR EXPRESSION";
+  $("status-text").textContent=`STEP 0${step} OF 03`;
+}
+function press(group,value){
+  document.querySelectorAll(`[data-${group}]`).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[group]===value)));
+}
+function begin(){
+  controls.hidden=false;$("feeling-step").hidden=false;$("intention-step").hidden=true;$("expression-step").hidden=true;$("result-step").hidden=true;
+  updateProgress(1);scrollToElement($("feeling-step"));
+}
+startButton.addEventListener("click",begin);
+document.querySelectorAll("[data-feeling]").forEach(button=>button.addEventListener("click",()=>{
+  state.feeling=button.dataset.feeling;press("feeling",state.feeling);
+  $("intention-step").hidden=false;$("expression-step").hidden=true;$("result-step").hidden=true;
+  updateProgress(2);scrollToElement($("intention-step"));
+}));
+document.querySelectorAll("[data-intention]").forEach(button=>button.addEventListener("click",()=>{
+  state.intention=button.dataset.intention;press("intention",state.intention);
+  $("expression-step").hidden=false;$("result-step").hidden=true;
+  updateProgress(3);scrollToElement($("expression-step"));
+}));
+function compose(){
+  const f=copy.feeling[state.feeling],i=copy.intention[state.intention],e=copy.expression[state.expression];
+  const titleByExpression={
+    direct:`${f.label.toLowerCase()} — said out loud.`,
+    guarded:`A trace of ${f.label.toLowerCase()}, left between the words.`,
+    withheld:`The ${f.label.toLowerCase()} message that stays here.`
+  };
+  const bodyByExpression={
+    direct:`${f.direct} ${i.direct}`,
+    guarded:`${f.guarded} ${i.guarded}`,
+    withheld:`${f.withheld} ${i.withheld}`
+  };
+  $("result-label").textContent=e.label;
+  $("result-title").textContent=titleByExpression[state.expression];
+  $("result-body").textContent=bodyByExpression[state.expression];
+  $("result-foot").textContent=`${f.label} / ${i.label} / ${e.foot}`;
+  $("meaning-note").textContent=`${e.note} Your feeling sets the emotional subject; your intention sets the communicative purpose. Together they shape the message above.`;
+  $("trace-feeling").textContent=labels.feeling[state.feeling];
+  $("trace-intention").textContent=labels.intention[state.intention];
+  $("trace-expression").textContent=labels.expression[state.expression];
+  const a=order.feeling.indexOf(state.feeling)+1,b=order.intention.indexOf(state.intention)+1,c=order.expression.indexOf(state.expression)+1;
+  $("result-index").textContent=`${String(a).padStart(2,"0")} · ${String(b).padStart(2,"0")} · ${String(c).padStart(2,"0")}`;
+  $("result-card").dataset.style=state.expression;
+  $("result-step").hidden=false;$("status-text").textContent="MESSAGE COMPOSED";$("step-label").textContent="YOUR MESSAGE / 48 POSSIBLE PATHS";
+  scrollToElement($("result-step"));
+}
+document.querySelectorAll("button[data-expression]").forEach(button=>button.addEventListener("click",()=>{
+  state.expression=button.dataset.expression;press("expression",state.expression);compose();
+}));
+function clearState(){
+  Object.keys(state).forEach(k=>state[k]=null);
+  document.querySelectorAll(".choice").forEach(b=>b.setAttribute("aria-pressed","false"));
+}
+$("rewrite-button").addEventListener("click",()=>{
+  state.intention=null;state.expression=null;
+  document.querySelectorAll("[data-intention],[data-expression]").forEach(b=>b.setAttribute("aria-pressed","false"));
+  $("intention-step").hidden=false;$("expression-step").hidden=true;$("result-step").hidden=true;
+  updateProgress(2);scrollToElement($("intention-step"));
+});
+$("reset-button").addEventListener("click",()=>{
+  clearState();controls.hidden=true;$("step-label").textContent="NOT YET WRITTEN";$("status-text").textContent="WAITING FOR YOU";
+  scrollToElement($("canvas"));
+});
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--paper:#f3efe7;--ink:#20211f;--muted:#77766f;--line:#cfcbc1;--accent:#a94d35;--white:#fbf9f4;--soft:#eae4d9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+.shell{max-width:1180px;margin:auto;padding:0 5.5vw}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font:10px 'DM Mono',monospace;letter-spacing:.12em}
+.wordmark{font:700 18px 'DM Sans',sans-serif;letter-spacing:-.08em;color:var(--ink);text-decoration:none}.wordmark span{font:9px 'DM Mono';letter-spacing:.05em;margin-left:5px;color:var(--muted)}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted)}.status i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.intro{padding:80px 0 64px;max-width:850px}.eyebrow,.work-head,.edition,.footer,.canvas-kicker,.result-index,.progress,.result-label,.result-foot,.trace-grid span{font:10px 'DM Mono',monospace;letter-spacing:.13em}
+.eyebrow{color:var(--accent);margin:0}h1{font-size:clamp(62px,10.5vw,138px);line-height:.82;letter-spacing:-.085em;margin:28px 0 30px;font-weight:600}
+h1 em,.canvas h2 em{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-.075em}.dek{font:clamp(17px,2vw,22px) 'Playfair Display',serif;color:#5d5b54;max-width:440px;line-height:1.45}
+.intro-note{font-size:13px;color:var(--muted);line-height:1.7;max-width:470px;margin-top:22px}
+.work{border-top:1px solid var(--ink);padding-top:16px}.work-head{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:18px}
+.canvas{min-height:410px;background:var(--white);border:1px solid var(--line);padding:clamp(28px,6vw,72px);position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;overflow:hidden}
+.empty-mark{position:absolute;right:8%;top:0;font:clamp(130px,20vw,240px) 'Playfair Display',serif;color:#ece7dc;line-height:1}
+.canvas-kicker{color:var(--accent);position:relative}.canvas h2{font:clamp(34px,5.2vw,64px)/1.06 'Playfair Display',serif;letter-spacing:-.045em;max-width:700px;margin:24px 0 14px;position:relative}
+.canvas-note{font-size:13px;color:var(--muted);max-width:390px;line-height:1.7}.start-button{margin-top:26px;border:0;background:var(--ink);color:var(--white);padding:16px 20px;font:11px 'DM Mono',monospace;letter-spacing:.06em;cursor:pointer;transition:background .2s,transform .2s}
+.start-button:hover{background:var(--accent);transform:translateY(-2px)}.start-button span{margin-left:24px}
+.controls{padding:36px 0 50px}.progress{display:flex;align-items:center;gap:12px;color:#aaa69d;margin:0 0 14px}.progress-step{white-space:nowrap}.progress-step i{font-style:normal}.progress-step.active,.progress-step.done{color:var(--accent)}.progress-line{height:1px;background:var(--line);flex:1;min-width:12px}
+.step-block{padding:30px 0;border-bottom:1px solid var(--line)}.step-block h3{font:clamp(24px,3vw,34px) 'Playfair Display',serif;font-weight:500;margin:12px 0 8px}.step-hint{font-size:13px;color:var(--muted);line-height:1.6;max-width:600px;margin:0 0 22px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice{min-height:78px;padding:18px 20px;text-align:left;background:transparent;border:1px solid var(--line);font:15px 'DM Sans',sans-serif;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.choice span{font:10px 'DM Mono';color:var(--muted)}.choice:hover,.choice:focus-visible{border-color:var(--accent);background:var(--soft);outline:none}.choice[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}.choice[aria-pressed="true"] span{color:#d9b6a9}
+.result-step{padding:34px 0 0}.result-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.result-index{color:var(--accent)}
+.result-card{position:relative;isolation:isolate;overflow:hidden;background:var(--white);border:1px solid var(--line);padding:clamp(28px,6vw,70px);margin-top:16px;min-height:330px;transition:background .25s,border-radius .25s}
+.result-decoration{position:absolute;right:6%;top:-42px;z-index:-1;font:clamp(170px,26vw,300px)/1 'Playfair Display',serif;color:#eee9df;transition:transform .3s,opacity .3s}
+.result-card[data-style="guarded"] .result-decoration{transform:translateX(-25px) rotate(-8deg);opacity:.55}
+.result-card[data-style="withheld"]{background:#e9e4da;border-style:dashed}.result-card[data-style="withheld"] .result-decoration{transform:translateY(25px);opacity:.28}
+.result-card[data-style="direct"]{border-left:5px solid var(--accent)}
+.result-label{color:var(--accent);position:relative}.result-card h3{font:clamp(34px,5vw,60px)/1.08 'Playfair Display',serif;font-weight:500;max-width:760px;letter-spacing:-.04em;margin:30px 0 18px;position:relative}
+.result-body{font:clamp(16px,2vw,20px)/1.6 'Playfair Display',serif;color:#5d5b54;max-width:620px;position:relative}.result-foot{color:var(--muted);margin-top:38px}
+.reading{display:grid;grid-template-columns:minmax(180px,.7fr) 1.3fr;gap:28px;padding:28px 0;border-bottom:1px solid var(--line)}.reading h4{font:23px 'Playfair Display',serif;font-weight:500;margin:10px 0}
+.reading>p{font-size:13px;line-height:1.8;color:#5d5b54;margin:0;max-width:650px}
+.decision-trace{padding:28px 0;border-bottom:1px solid var(--line)}.trace-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.trace-grid div{padding:16px;background:var(--soft);min-height:78px}.trace-grid span{display:block;color:var(--muted);font-size:9px}.trace-grid strong{display:block;font:17px 'Playfair Display',serif;margin-top:9px;font-weight:500}
+.result-actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.text-button{border:0;background:none;color:var(--muted);font:11px 'DM Mono';text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.disclaimer{font-size:11px;line-height:1.6;color:var(--muted);max-width:700px;margin-top:24px}
+.about{border-top:1px solid var(--ink);margin-top:48px;padding:26px 0 48px}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}.about-grid h3{font:26px 'Playfair Display',serif;font-weight:500;margin:16px 0 8px}.about-grid p{font-size:13px;line-height:1.7;color:var(--muted);max-width:430px;margin:0}
+.footer{border-top:1px solid var(--line);padding:22px 0 28px;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:9px}
+[hidden]{display:none!important}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:640px){.shell{padding:0 22px}.topbar{height:62px}.edition{display:none}.intro{padding:62px 0 46px}.canvas{min-height:370px}.choice-grid{grid-template-columns:1fr}.choice{min-height:64px}.work-head{font-size:8px}.footer{font-size:8px;flex-direction:column;gap:8px}.reading{grid-template-columns:1fr;gap:8px}.trace-grid{grid-template-columns:1fr}.progress{gap:6px;font-size:8px}.progress-step i{display:block;font-size:7px;margin-top:4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
