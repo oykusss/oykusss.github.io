@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1eee7">
+<meta name="description" content="An interactive experience about the distance between feeling, intention and expression.">
+<title>BETWEEN THE LINES — The anatomy of an unsent message</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell" id="top">
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="Back to the beginning">BTL<span> / 01</span></a>
+    <span class="edition">INTERACTIVE EDITION · 2027</span>
+    <span class="status"><i></i><span id="status-text">A MESSAGE IS WAITING</span></span>
+  </header>
+
+  <section class="intro">
+    <p class="eyebrow">AN EXPERIMENT IN HUMAN COMMUNICATION</p>
+    <h1>BETWEEN<br><em>THE LINES.</em></h1>
+    <div class="intro-bottom">
+      <p class="dek">Every message has two versions: the one we send, and the one we keep.</p>
+      <p class="intro-index">FEELING → INTENTION → EXPRESSION</p>
+    </div>
+  </section>
+
+  <section class="work" aria-labelledby="work-heading">
+    <div class="work-head"><span>THE UNSENT MESSAGE / 001</span><span id="progress-label">0 OF 3 DECISIONS</span></div>
+    <section class="canvas empty-state" id="empty-state" aria-live="polite">
+      <span class="ghost-number" aria-hidden="true">“ ”</span>
+      <p class="canvas-kicker">A MESSAGE WITHOUT A SENDER</p>
+      <h2 id="work-heading">There is something<br><em>I never told you.</em></h2>
+      <p class="canvas-note">No message exists yet. It will only take shape through your decisions.</p>
+      <button class="primary" id="begin">Begin the message <span>↗</span></button>
+      <p class="micro-note">THERE IS NO RIGHT ANSWER. ONLY A CHOICE.</p>
+    </section>
+
+    <section class="builder" id="builder" hidden>
+      <div class="step-block" id="step-feeling">
+        <div class="step-meta"><span>01 / THE FEELING</span><span>INPUT 01</span></div>
+        <h2>What is underneath<br><em>the message?</em></h2>
+        <p class="helper">Choose the feeling that gives this message its emotional starting point.</p>
+        <div class="choice-grid two" role="group" aria-label="Choose the underlying feeling">
+          <button class="choice" data-feeling="longing" aria-pressed="false"><strong>I miss you.</strong><small>LONGING</small></button>
+          <button class="choice" data-feeling="regret" aria-pressed="false"><strong>I owe you an apology.</strong><small>REGRET</small></button>
+          <button class="choice" data-feeling="hurt" aria-pressed="false"><strong>You hurt me.</strong><small>HURT</small></button>
+          <button class="choice" data-feeling="gratitude" aria-pressed="false"><strong>I never said thank you.</strong><small>GRATITUDE</small></button>
+        </div>
+      </div>
+
+      <div class="step-block locked" id="step-purpose" aria-disabled="true">
+        <div class="step-meta"><span>02 / THE INTENTION</span><span>INPUT 02</span></div>
+        <h2>What do you want<br><em>this message to do?</em></h2>
+        <p class="helper">A feeling is not yet an intention. Decide what you hope will happen next.</p>
+        <div class="choice-grid two" role="group" aria-label="Choose the message intention">
+          <button class="choice" data-purpose="understood" aria-pressed="false"><strong>Help me be understood.</strong><small>RECOGNITION</small></button>
+          <button class="choice" data-purpose="repair" aria-pressed="false"><strong>Open a way to repair.</strong><small>REPAIR</small></button>
+          <button class="choice" data-purpose="boundary" aria-pressed="false"><strong>Make my boundary clear.</strong><small>BOUNDARY</small></button>
+          <button class="choice" data-purpose="release" aria-pressed="false"><strong>Let me release the feeling.</strong><small>RELEASE</small></button>
+        </div>
+      </div>
+
+      <div class="step-block locked" id="step-voice" aria-disabled="true">
+        <div class="step-meta"><span>03 / THE EXPRESSION</span><span>INPUT 03</span></div>
+        <h2>How much will<br><em>you reveal?</em></h2>
+        <p class="helper">Choose how the intention reaches the other person—or whether it stays with you.</p>
+        <div class="choice-grid three" role="group" aria-label="Choose the expression style">
+          <button class="choice" data-voice="direct" aria-pressed="false"><strong>Say it plainly.</strong><small>DIRECT</small></button>
+          <button class="choice" data-voice="guarded" aria-pressed="false"><strong>Let it show indirectly.</strong><small>GUARDED</small></button>
+          <button class="choice" data-voice="silent" aria-pressed="false"><strong>Keep it to myself.</strong><small>WITHHELD</small></button>
+        </div>
+      </div>
+
+      <section class="result" id="result" hidden aria-live="polite">
+        <div class="result-heading"><div><p class="eyebrow">THE MESSAGE YOU MADE</p><h2>A trace of<br><em>what you chose.</em></h2></div><span class="result-code" id="result-code">01 / 01 / 01</span></div>
+        <article class="artifact">
+          <div class="artifact-top"><span id="artifact-type">THE OPEN MESSAGE</span><span>BTL — COMPOSITION</span></div>
+          <p class="artifact-feeling" id="artifact-feeling">LONGING / RECOGNITION</p>
+          <h3 id="artifact-title"></h3>
+          <p class="artifact-body" id="artifact-body"></p>
+          <div class="artifact-rule"></div>
+          <p class="artifact-signoff" id="artifact-signoff"></p>
+        </article>
+        <div class="reading">
+          <p class="eyebrow">WHY THIS IS YOUR RESULT</p>
+          <p id="interpretation"></p>
+        </div>
+        <div class="anatomy">
+          <div><span>01 / FEELING</span><strong id="anatomy-feeling"></strong></div>
+          <div><span>02 / INTENTION</span><strong id="anatomy-purpose"></strong></div>
+          <div><span>03 / EXPRESSION</span><strong id="anatomy-voice"></strong></div>
+        </div>
+        <div class="result-actions">
+          <button class="primary" id="again">Compose another message <span>↗</span></button>
+          <button class="quiet" id="silence">Return to the unfinished state</button>
+        </div>
+      </section>
+    </section>
+  </section>
+
+  <section class="about">
+    <p class="eyebrow">A NOTE ON THE INTERACTION</p>
+    <div class="about-grid">
+      <h2>Meaning is not<br><em>preloaded.</em></h2>
+      <p>This work is composed from three decisions. Your feeling sets the emotional subject; your intention sets the purpose; your expression determines what becomes visible. Change one decision and the message changes with it. Nothing is sent to anyone. The message exists here, as an artifact of your choices.</p>
+    </div>
+  </section>
+  <footer class="footer"><span>AN EXPERIMENT IN AGENCY & RECIPROCITY</span><span>NO ACCOUNT · NO DATA COLLECTION · 2027</span></footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
