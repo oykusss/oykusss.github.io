@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+<rect width="1400" height="820" fill="#f3efe7"/>
+<text x="70" y="70" font-family="Arial" font-size="18" letter-spacing="4" fill="#a94d35">BETWEEN THE LINES / FINAL INTERACTION FLOW</text>
+<text x="70" y="130" font-family="Georgia" font-size="46" fill="#20211f">Three decisions. One composed message.</text>
+<g font-family="Arial" fill="#20211f">
+<rect x="70" y="220" width="230" height="130" rx="5" fill="#fbf9f4" stroke="#cfcbc1" stroke-width="2"/><text x="96" y="260" font-size="14" fill="#a94d35">ZERO INPUT</text><text x="96" y="300" font-size="24">Unfinished</text><text x="96" y="328" font-size="24">message</text>
+<path d="M300 285 H365" stroke="#a94d35" stroke-width="3"/><path d="M355 275 L365 285 L355 295" stroke="#a94d35" stroke-width="3" fill="none"/>
+<rect x="370" y="220" width="220" height="130" rx="5" fill="#fbf9f4" stroke="#cfcbc1" stroke-width="2"/><text x="396" y="260" font-size="14" fill="#a94d35">INPUT 01</text><text x="396" y="310" font-size="27">Feeling</text>
+<path d="M590 285 H650" stroke="#a94d35" stroke-width="3"/><path d="M640 275 L650 285 L640 295" stroke="#a94d35" stroke-width="3" fill="none"/>
+<rect x="655" y="220" width="220" height="130" rx="5" fill="#fbf9f4" stroke="#cfcbc1" stroke-width="2"/><text x="681" y="260" font-size="14" fill="#a94d35">INPUT 02</text><text x="681" y="310" font-size="27">Intention</text>
+<path d="M875 285 H935" stroke="#a94d35" stroke-width="3"/><path d="M925 275 L935 285 L925 295" stroke="#a94d35" stroke-width="3" fill="none"/>
+<rect x="940" y="220" width="250" height="130" rx="5" fill="#fbf9f4" stroke="#cfcbc1" stroke-width="2"/><text x="966" y="260" font-size="14" fill="#a94d35">INPUT 03</text><text x="966" y="310" font-size="27">Expression</text>
+<path d="M1065 350 V445 H840" stroke="#a94d35" stroke-width="3" fill="none"/><path d="M850 435 L840 445 L850 455" stroke="#a94d35" stroke-width="3" fill="none"/>
+<rect x="365" y="405" width="475" height="115" rx="5" fill="#20211f"/><text x="400" y="450" font-size="14" letter-spacing="2" fill="#d9b6a9">RULE</text><text x="400" y="490" font-size="27" fill="#fbf9f4">Feeling × Intention × Expression</text>
+<path d="M600 520 V585" stroke="#a94d35" stroke-width="3"/><path d="M590 575 L600 585 L610 575" stroke="#a94d35" stroke-width="3" fill="none"/>
+<rect x="365" y="590" width="475" height="140" rx="5" fill="#fbf9f4" stroke="#cfcbc1" stroke-width="2"/><text x="400" y="630" font-size="14" letter-spacing="2" fill="#a94d35">RESPONSE</text><text x="400" y="675" font-size="23">Message + interpretation</text><text x="400" y="705" font-size="23">+ decision trace + visual treatment</text>
+<text x="930" y="630" font-size="17" fill="#77766f">48 authored paths</text><text x="930" y="665" font-size="17" fill="#77766f">No result without input</text>
+</g></svg>
